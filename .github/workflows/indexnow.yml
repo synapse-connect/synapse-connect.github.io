@@ -1,0 +1,66 @@
+# Tells Bing and the other IndexNow search engines that the site changed.
+# Runs after each push to main, once GitHub Pages has built that commit.
+# Google does not use IndexNow; it reads sitemap.xml on its own schedule.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  pages: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+env:
+  HOST: synapsematches.com
+  # Public by design: the same value is served at https://synapsematches.com/<KEY>.txt
+  KEY: c28d8c92114037da543aec65396c6ee0
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wait for GitHub Pages to build this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 30); do
+            build=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '[.status, .commit] | @tsv')
+            status=${build%%$'\t'*}
+            commit=${build##*$'\t'}
+            echo "attempt $attempt: $status $commit"
+            if [ "$commit" = "$GITHUB_SHA" ] && [ "$status" = "built" ]; then exit 0; fi
+            if [ "$commit" = "$GITHUB_SHA" ] && [ "$status" = "errored" ]; then
+              echo "::error::The Pages build for this commit failed"; exit 1
+            fi
+            sleep 10
+          done
+          echo "::error::Pages did not finish building this commit in 5 minutes"; exit 1
+
+      - name: Check the key file is live
+        run: |
+          served=$(curl -fsS "https://$HOST/$KEY.txt")
+          if [ "$served" != "$KEY" ]; then
+            echo "::error::https://$HOST/$KEY.txt does not return the key"; exit 1
+          fi
+
+      - name: Submit the sitemap's URLs
+        run: |
+          curl -fsS "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' > urls.txt
+          count=$(wc -l < urls.txt)
+          if [ "$count" -eq 0 ]; then echo "::error::No URLs found in sitemap.xml"; exit 1; fi
+          jq -n --arg host "$HOST" --arg key "$KEY" \
+            --arg keyLocation "https://$HOST/$KEY.txt" \
+            --rawfile urls urls.txt \
+            '{host: $host, key: $key, keyLocation: $keyLocation, urlList: ($urls | split("\n") | map(select(length > 0)))}' > body.json
+          code=$(curl -sS -o response.txt -w '%{http_code}' -X POST "https://api.indexnow.org/indexnow" \
+            -H 'Content-Type: application/json; charset=utf-8' --data-binary @body.json)
+          echo "IndexNow answered $code for $count URLs"
+          cat response.txt
+          # 200 = accepted, 202 = accepted and the key is still being checked
+          if [ "$code" != "200" ] && [ "$code" != "202" ]; then exit 1; fi
