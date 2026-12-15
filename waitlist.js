@@ -7,6 +7,29 @@
   var MAX_MATCHES = 8;
   var placesPromise = null;
 
+  // How this visitor first reached the site in this tab (#920): the referring site's name
+  // (never its full address) and the link's campaign tags. Kept in the tab's session storage
+  // so a signup made a page or two later still knows; it is gone when the tab closes.
+  var ATTRIBUTION_KEY = 'synapse-attribution';
+  var firstLanding = (function () {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(ATTRIBUTION_KEY));
+      if (saved && typeof saved === 'object') return saved;
+    } catch (e) { /* private mode or a damaged value: start again */ }
+    var query = new URLSearchParams(location.search);
+    var host = '';
+    try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (e) { /* no referrer */ }
+    var first = {
+      referrer: host === location.hostname ? '' : host,
+      utm_source: query.get('utm_source') || '',
+      utm_medium: query.get('utm_medium') || '',
+      utm_campaign: query.get('utm_campaign') || '',
+      ref: query.get('ref') || ''
+    };
+    try { sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(first)); } catch (e) { /* not stored: this page only */ }
+    return first;
+  })();
+
   // The US city/town list (Census Gazetteer, scripts/build-us-places.mjs), fetched once on first focus.
   function loadPlaces() {
     if (!placesPromise) {
@@ -210,7 +233,15 @@
         body: JSON.stringify({
           email: email,
           company: honeypot ? honeypot.value : '',
-          place: { geoid: place.geoid, city: place.city, state: place.state, lat: place.lat, lon: place.lon }
+          place: { geoid: place.geoid, city: place.city, state: place.state, lat: place.lat, lon: place.lon },
+          attribution: {
+            path: location.pathname,
+            referrer: firstLanding.referrer,
+            utm_source: firstLanding.utm_source,
+            utm_medium: firstLanding.utm_medium,
+            utm_campaign: firstLanding.utm_campaign,
+            ref: firstLanding.ref
+          }
         })
       })
         .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
