@@ -85,7 +85,7 @@
       <div class="section-inner">
         <div class="section-head">
           <h1 id="nurses-title">The dating app for nurses, built around your shifts</h1>
-          <p>Synapse is a dating app for verified healthcare workers. Nurses verify with their license, everyone confirms their identity, and when you match, Synapse suggests times you're both actually off.</p>
+          <p>Synapse is a dating app for people who work shifts in healthcare. Nurses verify with a state license, every member is checked, and when you match, Synapse suggests times you're both actually off.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#join">Get early access ↓</a>
             <p class="hero-meta">Free to join · The first 500 verified members get 3 months of Synapse+ free</p>
@@ -101,6 +101,7 @@
           <li><strong>The schedule.</strong> Three 12s, nights, weekends, and holidays at the hospital. Most apps assume you're free at 7pm on a Tuesday.</li>
           <li><strong>Anyone can claim it.</strong> "I work in healthcare" in a bio proves nothing.</li>
           <li><strong>Dates that never happen.</strong> You match, you chat, and then you never find a night you're both off.</li>
+          <li><strong>Explaining the job.</strong> Someone who has never worked a floor may not get why you're asleep at 2pm, or why you're working the holiday.</li>
         </ul>
       </div>
     </section>
@@ -109,6 +110,11 @@
       <div class="section-inner section-prose">
         <h2 id="verified-title">Verified the way nurses verify</h2>
         <p>Most nurses verify with a photo of their state license, and a person on our team reviews it, usually within a day or two. Expired licenses don't clear. Then you confirm your identity by matching a government ID to a selfie: AWS Rekognition compares them if you consent, or a person does if you'd rather. Your matches see your role and a verified badge, never your license number or ID.</p>
+        <ul class="prose-list">
+          <li><strong>RNs, LPNs and LVNs.</strong> A photo of your state license.</li>
+          <li><strong>Nurse practitioners.</strong> Your NPI, which is checked against the national registry, or a license photo.</li>
+          <li><strong>Nursing students.</strong> A .edu email or a student ID.</li>
+        </ul>
         <p><a class="text-link" href="/verification/">How verification works →</a></p>
       </div>
     </section>
@@ -116,7 +122,14 @@
     <section class="section section-cream" id="schedule" aria-labelledby="schedule-title">
       <div class="section-inner section-prose">
         <h2 id="schedule-title">Dates that fit three 12s and nights</h2>
-        <p>In the Schedule tab, tick the mornings, afternoons and evenings you're usually free, day by day. When you match, Synapse compares both schedules and suggests the times you're both free. Your match only ever sees the overlap, never your whole schedule. Work nights? Mark the mornings and afternoons you're free instead.</p>
+        <p>Open the Schedule tab and mark when you're usually free: mornings, afternoons and evenings, for each day of the week. After you match, Synapse lines up your free times with theirs and suggests the ones you share. Your match only ever sees the overlap, never your whole schedule.</p>
+        <ul class="prose-list">
+          <li><strong>Day shift.</strong> Mark your days off, and leave the evenings after a 12 blank if you know you'll be done for the day.</li>
+          <li><strong>Night shift.</strong> Mark the mornings and afternoons you're free instead. Breakfast after a shift can be your dinner date.</li>
+          <li><strong>Rotating or self-scheduled.</strong> Change your free times when the new schedule comes out. It takes a minute.</li>
+          <li><strong>On a travel contract.</strong> Synapse shows verified healthcare workers near you, wherever your assignment is. Update your free times when you start a new one.</li>
+        </ul>
+        <p>For example: a day-shift nurse is off on Thursdays and Fridays. They match with a pharmacist who is free on Thursday evenings. Synapse suggests Thursday evening, with ideas for a place near the midpoint between them.</p>
         <p><a class="text-link" href="/guides/dating-with-12-hour-shifts/">Dating with 12-hour shifts: a guide →</a></p>
       </div>
     </section>
@@ -124,14 +137,16 @@
     <section class="section section-paper" id="colleagues" aria-labelledby="colleagues-title">
       <div class="section-inner section-prose">
         <h2 id="colleagues-title">Nurses, and the people you work alongside</h2>
-        <p>Synapse isn't only for nurses. It's for verified physicians, residents, NPs, PAs, pharmacists, PTs, OTs, other licensed clinicians and healthcare students. Everyone you see understands the hours, and you'll see more people than a nurses-only app would show you. You can still filter by occupation if you want to.</p>
+        <p>Synapse isn't only for nurses. It's for verified <a class="text-link" href="/doctors/">physicians and residents</a>, NPs, PAs, <a class="text-link" href="/pharmacists/">pharmacists</a>, PTs, OTs, other licensed clinicians and <a class="text-link" href="/healthcare-students/">healthcare students</a>. Everyone you see understands the hours, and you'll see more people than a nurses-only app would show you.</p>
+        <p>Would you rather date another nurse? Or would you rather not? Filter by occupation either way. Filters are free.</p>
       </div>
     </section>
 
     <section class="section section-cream" id="pricing" aria-labelledby="pricing-title">
       <div class="section-inner section-prose">
-        <h2 id="pricing-title">Free to use, with an optional upgrade</h2>
-        <p>The free plan covers everything you need to meet someone: 3 likes a day, every filter, unlimited messaging with your matches, AI icebreakers, and suggested date times. Synapse+ adds unlimited likes, a view of who already likes you, and more, for $24.99 a month. The first 500 verified members get 3 months of Synapse+ free.</p>
+        <h2 id="pricing-title">Free to join, free to use</h2>
+        <p>You can join, get verified, match, message and find a time to meet without paying. The free plan includes 3 likes a day and every filter. Synapse+ is an optional upgrade at $24.99 a month, for unlimited likes and a view of who already likes you. The first 500 verified members get 3 months of Synapse+ free.</p>
+        <p><a class="text-link" href="/#plus">See what's in Synapse+ →</a></p>
       </div>
     </section>
 
@@ -143,15 +158,31 @@
         <div class="faq-list">
           <div class="faq-item">
             <h3>Can nurses join?</h3>
-            <p>Yes. RNs, LPNs, LVNs and NPs can all join, along with <a class="text-link" href="/healthcare-students/">nursing students</a>, who verify with a .edu email or student ID. You must be 18 or older.</p>
+            <p>Yes. RNs, LPNs, LVNs and NPs can all join, along with nursing students, who verify with a .edu email or student ID. You must be 18 or older.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is Synapse free for nurses?</h3>
+            <p>Yes. Joining, verifying, matching and messaging your matches are free. Synapse+ is optional.</p>
           </div>
           <div class="faq-item">
             <h3>How do nurses verify?</h3>
             <p>With a state license photo, which a person on our team reviews, or with an NPI if you have one. Everyone also matches a government ID to a selfie.</p>
           </div>
           <div class="faq-item">
+            <h3>I work nights. Will this work for me?</h3>
+            <p>Yes. Mark the mornings and afternoons you're free, and Synapse suggests those times to your matches when they're free too.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is everyone on Synapse a nurse?</h3>
+            <p>No. Every member is a verified healthcare worker, and nurses are one group among them. You can filter by occupation.</p>
+          </div>
+          <div class="faq-item">
             <h3>Can my matches see my license, my schedule or where I work?</h3>
             <p>No. They see your role and a verified badge. On schedules, they only see the times you're both free. Profiles don't have a workplace field, so where you work stays private unless you share it.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does Synapse run background checks?</h3>
+            <p>No. We check professional credentials and confirm identity, which doesn't reveal criminal history. Use your own judgment with everyone you meet. Blocking and reporting are always free.</p>
           </div>
           <div class="faq-item">
             <h3>I'm a travel nurse. Can I use Synapse on assignment?</h3>
