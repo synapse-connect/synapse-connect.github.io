@@ -1,0 +1,52 @@
+# Runs the page checker (scripts/check-pages.mjs) on every pull request and every push to main:
+# tags, internal links, the shared header, design-system version and sitemap dates.
+# Once a week it also checks that the pages we link to on other sites still answer. That part
+# isn't run on pushes, so another site's outage can't fail one of ours.
+name: Check pages
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 13 * * 1' # Mondays, 13:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the sitemap date check reads each page's history
+          persist-credentials: false
+      - run: node scripts/check-pages.mjs
+
+  outside-links:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open every outside link
+        run: |
+          grep -rhoE '<a [^>]*href="https?://[^"]+"' --include='*.html' . \
+            | sed -E 's/.*href="([^"]+)"/\1/' | grep -v '^https://synapsematches\.com' | sort -u > links.txt || true
+          if [ ! -s links.txt ]; then echo "::error::No outside links found; has the pattern gone stale?"; exit 1; fi
+          bad=0
+          while read -r url; do
+            code=$(curl -sSL -o /dev/null -w '%{http_code}' -m 30 --retry 3 --retry-all-errors "$url" || true)
+            echo "$code $url"
+            case "$code" in
+              2??) ;;
+              401|403|429) echo "::warning::$url answered $code: it may only be refusing robots. Open it by hand." ;;
+              *) echo "::error::$url answered $code"; bad=1 ;;
+            esac
+          done < links.txt
+          exit $bad

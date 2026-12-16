@@ -1,5 +1,6 @@
 // Page checker for the static site. Run: node scripts/check-pages.mjs
 // Exits 0 with "OK <n> pages", or 1 listing each failure as "<page>: <problem>".
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, normalize, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -162,7 +163,33 @@ function checkTheme(file, html, tags) {
 }
 let switchMarkup = null;
 
-const sitemapUrls = [...read('sitemap.xml').matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((m) => m[1]);
+// The day a page's own words (title, description, <main>) last changed, from git; today if not yet committed.
+// Markup-only edits don't count: search engines stop trusting dates that move when nothing did.
+// Needs the full history: the workflow checks out with fetch-depth 0.
+const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
+const ownWords = (html) => [
+  html.match(/<title[^>]*>[\s\S]*?<\/title>/i)?.[0] ?? '',
+  html.match(/<meta\b[^>]*name="description"[^>]*>/i)?.[0] ?? '',
+  visibleText(html.match(/<main\b[\s\S]*<\/main>/i)?.[0] ?? html),
+].join(' ').replace(/\s+/g, ' ').trim();
+const today = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local
+function wordsChangedOn(file) {
+  const now = ownWords(read(file));
+  let date = today();
+  for (const line of git('log', '--format=%H %as', '--', file).trim().split('\n').filter(Boolean)) {
+    const [sha, day] = line.split(' ');
+    let then = null;
+    try { then = ownWords(git('show', `${sha}:${file}`)); } catch { /* deleted in this commit */ }
+    if (then !== now) return date;
+    date = day;
+  }
+  return date;
+}
+const latestAllowed = new Date(Date.now() + 864e5).toISOString().slice(0, 10); // a day's grace for time zones
+
+const sitemap = read('sitemap.xml');
+const lastmods = new Map([...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>\s*<lastmod>\s*([^<]+?)\s*<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+const sitemapUrls = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((m) => m[1]);
 
 for (const { file, url } of PAGES) {
   if (!existsSync(join(ROOT, file))) {
@@ -190,6 +217,13 @@ for (const { file, url } of PAGES) {
     else if (canon.attrs.href !== url) fail(file, `canonical ${canon.attrs.href} is not ${url}`);
 
     if (!sitemapUrls.includes(url)) fail(file, `${url} is not in sitemap.xml`);
+    else {
+      const lastmod = lastmods.get(url) ?? '';
+      const changed = wordsChangedOn(file);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) fail(file, 'sitemap.xml needs a <lastmod>YYYY-MM-DD</lastmod> for it');
+      else if (lastmod < changed) fail(file, `sitemap.xml lastmod is ${lastmod}, but the text changed on ${changed}`);
+      else if (lastmod > latestAllowed) fail(file, `sitemap.xml lastmod ${lastmod} is in the future`);
+    }
   }
 
   for (const m of html.matchAll(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script\s*>/gi)) {
