@@ -1,12 +1,12 @@
 {
-  "version": "0.4.0",
-  "commit": "b14a136",
+  "version": "0.4.2",
+  "commit": "209b465",
   "files": {
-    "ds/css/fonts.css": "cab952db12afe7b209bc383ff3ee4d7737d88faaf7b0435e78cf4559938a49c2",
-    "ds/css/glass-icon.css": "4ccacfff7f4ab48c06a8117fe3d0610cd43f3cec9ed6cbc2d977802b8bbb74e3",
-    "ds/css/synapse.css": "3caf743c7601eadca2e81f9093dea8bff9d229f26e02e04d14ae3183143e0de0",
-    "ds/css/tokens.css": "98291bcd84aace914632fb16a146d173d5115a782b4098de8937a02778c1a067",
-    "ds/css/type.css": "90f663ddd00094219f91ff77b6c89853238a667826eb38e41c18aa044e423d88",
+    "ds/css/fonts.css": "ab6ceca9cd48e4a9eb1a8d6f6dd12e0761130cfaf89af27e1b02f58ba6a22933",
+    "ds/css/glass-icon.css": "8461af871df21d94f86412e52f1f214df7e4077b8c95a1c7658acea77b2f5b01",
+    "ds/css/synapse.css": "ec176e7da9656ce4156e314fdfde107e557bea9fcfd445408c18f02338caf24c",
+    "ds/css/tokens.css": "a463c7519b57e331bbc84d755e194c57f96284498265541f2c6051b02de110c1",
+    "ds/css/type.css": "29b86a23996cd5b00e0a25d75eddee84fffb75413f0bc3ff1a7210cbbe3f2452",
     "ds/fonts/SpaceMono-Regular.ttf": "4c322514d265062aa3f7fbd81f5b79391ccb74268e6a20600061e0ce33234f41",
     "ds/fonts/fraunces-latin-full-normal.woff2": "7e744849028e2219e2aa1bc467dc4032980dc4487c9c3da3010081cd72d3b103",
     "ds/fonts/inter-latin-400-normal.woff2": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
@@ -26,7 +26,8 @@
     "ds/icons/brand-64.png": "7cb8bfe1b910232d8f9fbc4337313a4f6f8c0a5601cda2e0c8f4595d1b201e49",
     "ds/icons/favicon-32.png": "506674145eea4e64777cc5fc96ea1fab1e417547c7053eec9c46ff4fbefbda15",
     "ds/icons/og-image.png": "bb9982388682450a54931c4f539b90688444931590a9d6d44c8719f9a1163a22",
-    "ds/icons/og-share.png": "0b3528ee5af58686403ff8786c7078f97fbf4e4dbced843cd43f75b80d0490f2"
+    "ds/icons/og-share.png": "0b3528ee5af58686403ff8786c7078f97fbf4e4dbced843cd43f75b80d0490f2",
+    "ds/badges/app-store-badge.svg": "a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f"
   },
   "tokens": {
     "primary": "#5c73ff|#8b9aff",
