@@ -1,7 +1,7 @@
 (function () {
   var ENDPOINT = 'https://odpmtcscrhjisxpajpto.supabase.co/functions/v1/join-waitlist';
   var SHARE_URL = 'https://synapsematches.com/?ref=share';
-  var SHARE_TEXT = 'I just joined the waitlist for Synapse, a verified dating app for healthcare workers. The first 500 verified members get 3 months of Synapse+ free.';
+  var SHARE_TEXT = 'Synapse, a verified dating app for healthcare workers, is on the App Store. The first 500 verified members get 3 months of Synapse+ free.';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var PLACE_ERROR = 'Please choose your city or town from the list.';
   var MAX_MATCHES = 8;
@@ -192,6 +192,19 @@
       }
     });
   }
+
+  // The Android waitlist sits in a closed <details>; open it when a link points at it.
+  function openAndroid() {
+    if (location.hash !== '#android') return;
+    var d = document.getElementById('android');
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', openAndroid);
+  // On a fresh load, wait until images and fonts have laid the page out, or the scroll lands short.
+  if (document.readyState === 'complete') openAndroid();
+  else window.addEventListener('load', openAndroid);
 
   document.querySelectorAll('.waitlist-block').forEach(function (block) {
     var form = block.querySelector('.waitlist-form');

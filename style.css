@@ -1056,3 +1056,23 @@ h1.eyebrow { line-height: 1.6; }
 .guide-body .guide-byline a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .guide-body h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin: 2.75rem 0 0.75rem; }
 .guide-body p { line-height: 1.7; }
+
+/* App Store download (launch, 2026-12-18) and the folded Android waitlist */
+.get-app { margin-bottom: 1.25rem; }
+.get-app-note { margin: 12px 0 0; font-size: 0.9rem; color: var(--text-secondary); }
+.get-app-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.get-app-note a:hover { color: var(--text); }
+.cta-band .get-app { text-align: center; }
+.android-waitlist { margin: 8px auto 0; max-width: 540px; text-align: left; scroll-margin-top: 96px; }
+.android-waitlist summary {
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 10px 0;
+  text-align: center;
+}
+.android-waitlist summary:hover { color: var(--text); }
+.android-waitlist[open] summary { margin-bottom: 12px; }
+.android-waitlist .waitlist-block { margin: 0; }
+.android-waitlist .waitlist-note, .android-waitlist .waitlist-status { text-align: center; }
