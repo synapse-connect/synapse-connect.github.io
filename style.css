@@ -1076,3 +1076,17 @@ h1.eyebrow { line-height: 1.6; }
 .android-waitlist[open] summary { margin-bottom: 12px; }
 .android-waitlist .waitlist-block { margin: 0; }
 .android-waitlist .waitlist-note, .android-waitlist .waitlist-status { text-align: center; }
+
+/* Apple's badge, used as Apple supplies it: at least 40px tall, a quarter of its height clear all round. */
+.store-badge { display: inline-block; line-height: 0; border-radius: 9px; transition: transform 0.08s ease, opacity 0.2s ease; }
+.store-badge img { display: block; height: 56px; width: auto; }
+.store-badge:hover { opacity: 0.88; }
+.store-badge:active { transform: translateY(1px); }
+.get-app-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.cta-band .get-app-row { justify-content: center; }
+/* The QR code is for people on a computer, who can't install from there; phones just tap the badge. */
+.get-app-qr { display: none; align-items: center; gap: 12px; }
+.get-app-qr img { width: 88px; height: 88px; border-radius: 10px; border: 1px solid var(--border); background: var(--white); }
+.get-app-qr p { margin: 0; max-width: 9.5em; font-size: 0.9rem; line-height: 1.35; color: var(--text-secondary); text-align: left; }
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) { .get-app-qr { display: flex; } }
+.get-app-store .get-app-note { margin-top: 16px; }

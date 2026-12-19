@@ -32,8 +32,8 @@
   <!-- Load the Google Fonts CSS without blocking first paint; text shows in the fallback face until it arrives. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" /></noscript>
-  <link rel="stylesheet" href="/ds/css/tokens.css?v=0.4.0" />
-  <link rel="stylesheet" href="/style.css?v=2026-12-18a" />
+  <link rel="stylesheet" href="/ds/css/tokens.css?v=0.4.2" />
+  <link rel="stylesheet" href="/style.css?v=2026-12-18b" />
   <script src="/theme.js?v=2026-10-30a" defer></script>
   <script type="application/ld+json">
   {
@@ -88,7 +88,7 @@
           <h1 id="pharmacists-title">The dating app for pharmacists, started by one</h1>
           <p>Synapse is a dating app for verified healthcare workers. Pharmacists verify with their NPI, everyone confirms their identity, and when you match, Synapse suggests times you're both actually off.</p>
           <div class="cta-row">
-            <a class="btn btn-primary btn-arrow" href="https://apps.apple.com/app/id6774554103">Download on the App Store</a>
+            <a class="store-badge" href="https://apps.apple.com/app/id6774554103"><img src="/ds/badges/app-store-badge.svg" width="168" height="56" alt="Download on the App Store" /></a>
             <p class="hero-meta">Free to join · The first 500 verified members get 3 months of Synapse+ free</p>
           </div>
         </div>
@@ -161,8 +161,14 @@
     <section class="section section-cream cta-band" id="join" aria-labelledby="join-title">
       <div class="section-inner cta-band-inner">
         <h2 id="join-title">Get Synapse</h2>
-        <div class="get-app">
-          <a class="btn btn-primary btn-arrow" href="https://apps.apple.com/app/id6774554103">Download on the App Store</a>
+        <div class="get-app get-app-store">
+          <div class="get-app-row">
+          <a class="store-badge" href="https://apps.apple.com/app/id6774554103"><img src="/ds/badges/app-store-badge.svg" width="168" height="56" alt="Download on the App Store" /></a>
+          <div class="get-app-qr">
+            <img src="/assets/app-store-qr.svg" width="88" height="88" loading="lazy" decoding="async" alt="QR code that opens Synapse on the App Store" />
+            <p>Or scan with your iPhone camera</p>
+          </div>
+          </div>
           <p class="get-app-note">Free on iPhone. Android is coming to Google Play.</p>
         </div>
         <details class="android-waitlist" id="android">
