@@ -65,6 +65,10 @@ body {
   cursor: pointer;
 }
 
+/* Approve (green): dark ink. The system's --on-status is white in light mode,
+   about 2.3:1 on --success; --on-gradient is the same dark ink in light and
+   dark, about 7:1 on --success in both. */
+.review-button[data-tone="ok"] { color: var(--on-gradient); }
 .review-button[data-tone="bad"] { background: var(--error); }
 .review-button[hidden] { display: none; }
 .review-button:disabled { opacity: 0.6; cursor: default; }

@@ -89,7 +89,7 @@
       button: ready.button,
       buttonTone: ready.tone,
       note: 'Nothing happens until you tap the button.' +
-        (isNaN(expires) ? '' : ' Link expires ' + expires.toLocaleString() + '.'),
+        (isNaN(expires) ? '' : ' Link expires ' + expires.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) + '.'),
     });
   }
 
