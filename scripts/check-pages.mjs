@@ -287,11 +287,13 @@ if (!/@media\s+print\s*\{\s*[^{}]*\{[^}]*color-scheme:\s*light/.test(read('style
     if (!/\bnoindex\b/.test(meta('name', 'robots'))) fail(file, 'needs <meta name="robots" content="noindex, nofollow">');
     if (meta('name', 'referrer') !== 'no-referrer') fail(file, 'needs <meta name="referrer" content="no-referrer">');
     const policy = meta('http-equiv', 'content-security-policy');
-    if (!policy.includes("default-src 'none'") || !policy.includes("script-src 'self'") || /unsafe-inline|unsafe-eval|\*/.test(policy)) {
-      fail(file, "the content policy must start from default-src 'none', allow scripts from 'self' only, and have no wildcard or unsafe-* source");
+    const directive = (name) => (policy.match(new RegExp(`(?:^|;)\\s*${name}\\s+([^;]*)`))?.[1] ?? '').trim();
+    if (directive('default-src') !== "'none'" || directive('script-src') !== "'self'" || /unsafe-inline|unsafe-eval|\*/.test(policy)) {
+      fail(file, "the content policy must start from default-src 'none', allow scripts from 'self' and nowhere else, and have no wildcard or unsafe-* source");
     }
-    const hosts = (policy.match(/connect-src ([^;]*)/)?.[1] ?? '').trim().split(/\s+/);
-    if (hosts.length !== 2 || !hosts.every((h) => /^https:\/\/[a-z]{20}\.supabase\.co$/.test(h))) {
+    // Synapse's live and dev projects: the same two review.js lists.
+    const PROJECT_HOSTS = ['https://jfyrnuoiakemidlsttpu.supabase.co', 'https://odpmtcscrhjisxpajpto.supabase.co'];
+    if (directive('connect-src').split(/\s+/).sort().join(' ') !== PROJECT_HOSTS.join(' ')) {
       fail(file, 'the content policy may connect to the two Supabase projects (live and dev) and nothing else');
     }
     const scripts = tags.filter((t) => t.name === 'script');
@@ -305,8 +307,18 @@ if (!/@media\s+print\s*\{\s*[^{}]*\{[^}]*color-scheme:\s*light/.test(read('style
         if (attr in t.attrs && t.attrs[attr] !== '') checkLink(file, decode(t.attrs[attr]));
       }
     }
-    if (/innerHTML|insertAdjacentHTML|document\.write|\beval\(/.test(read('review/review.js'))) {
+    const script = read('review/review.js');
+    if (/innerHTML|insertAdjacentHTML|document\.write|\beval\(/.test(script)) {
       fail('review/review.js', 'sets text with textContent only: no innerHTML, insertAdjacentHTML, document.write or eval');
+    }
+    // Its own header makes the browser ask the server first (a preflight). The function from before
+    // synapse#983 decides on any signed POST and answers no preflight, so the page can never reach it.
+    if (!/headers:\s*\{[^}]*'X-Synapse-Review'/.test(script)) {
+      fail('review/review.js', "sends the X-Synapse-Review header with every request, so a browser asks the server before posting");
+    }
+    // The page clears the link from the address, so a second link in the same tab only changes the hash.
+    if (!/addEventListener\('hashchange'/.test(script)) {
+      fail('review/review.js', 'reloads on hashchange, so a second email link opened in the same tab shows its own member');
     }
   }
 }

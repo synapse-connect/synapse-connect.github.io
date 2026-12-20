@@ -45,6 +45,10 @@
   // Take the signed link out of the address bar and this tab's history.
   try { history.replaceState(null, '', location.pathname); } catch (e) { /* the page still works */ }
 
+  // A second email link opened in this tab only changes the part after the "#",
+  // which would leave the first member's screen showing: load the page afresh.
+  window.addEventListener('hashchange', function () { location.reload(); });
+
   if (PROJECTS.indexOf(project) === -1 || !link.get('sig') || !link.get('vid')) {
     show({
       heading: 'Open this page from a review email',
@@ -62,7 +66,10 @@
     Object.keys(extra).forEach(function (k) { body.set(k, extra[k]); });
     return fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      // X-Synapse-Review makes the browser ask the server before it posts (a
+      // preflight). The function from before synapse#983 decided on any signed
+      // POST and answers no preflight, so this page can never reach it.
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Synapse-Review': '1' },
       body: body.toString(),
       credentials: 'omit',
       referrerPolicy: 'no-referrer',

@@ -40,8 +40,13 @@ body {
   overflow-wrap: anywhere;
 }
 
-.review[data-tone="ok"] h1 { color: var(--success); }
+/* A result heading takes its status colour only where that is readable on the
+   card: red in light and dark; green in dark only (--success on the white card
+   is about 2.3:1, so in light the heading keeps the text colour). */
 .review[data-tone="bad"] h1 { color: var(--error); }
+@media screen and (prefers-color-scheme: dark) {
+  .review[data-tone="ok"] h1 { color: var(--success); }
+}
 
 .review-summary {
   margin: 0 0 20px;
