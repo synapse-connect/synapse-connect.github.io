@@ -274,6 +274,43 @@ if (declarations.some((d) => COLOUR_VALUE.test(d))) fail('style.css', 'writes a 
 // colours are screen-only, and the browser's own controls must print light too.
 if (!/@media\s+print\s*\{\s*[^{}]*\{[^}]*color-scheme:\s*light/.test(read('style.css'))) fail('style.css', 'needs @media print { … color-scheme: light } so printed pages stay light');
 
+// The admin's confirm page for review emails (synapse#983) is not a public page, so it isn't in PAGES:
+// it has no header, no search listing and no analytics. It handles a signed link, so it must stay closed:
+// hidden from search, no referrer, a content policy that starts from nothing, and only its own script.
+{
+  const file = 'review/index.html';
+  if (!existsSync(join(ROOT, file))) fail(file, 'file does not exist');
+  else {
+    const html = read(file);
+    const tags = scanTags(html);
+    const meta = (key, value) => tags.find((t) => t.name === 'meta' && (t.attrs[key] || '').toLowerCase() === value)?.attrs.content ?? '';
+    if (!/\bnoindex\b/.test(meta('name', 'robots'))) fail(file, 'needs <meta name="robots" content="noindex, nofollow">');
+    if (meta('name', 'referrer') !== 'no-referrer') fail(file, 'needs <meta name="referrer" content="no-referrer">');
+    const policy = meta('http-equiv', 'content-security-policy');
+    if (!policy.includes("default-src 'none'") || !policy.includes("script-src 'self'") || /unsafe-inline|unsafe-eval|\*/.test(policy)) {
+      fail(file, "the content policy must start from default-src 'none', allow scripts from 'self' only, and have no wildcard or unsafe-* source");
+    }
+    const hosts = (policy.match(/connect-src ([^;]*)/)?.[1] ?? '').trim().split(/\s+/);
+    if (hosts.length !== 2 || !hosts.every((h) => /^https:\/\/[a-z]{20}\.supabase\.co$/.test(h))) {
+      fail(file, 'the content policy may connect to the two Supabase projects (live and dev) and nothing else');
+    }
+    const scripts = tags.filter((t) => t.name === 'script');
+    if (scripts.length !== 1 || !/^\/review\/review\.js(?:\?.*)?$/.test(scripts[0].attrs.src || '')) {
+      fail(file, 'loads exactly one script, /review/review.js, and none inline');
+    }
+    if (/cloudflareinsights|googleapis|gstatic/.test(html)) fail(file, 'no analytics or outside fonts on this page');
+    if (sitemapUrls.some((u) => u.includes('/review'))) fail(file, 'must not be in sitemap.xml');
+    for (const t of tags) {
+      for (const attr of ['href', 'src']) {
+        if (attr in t.attrs && t.attrs[attr] !== '') checkLink(file, decode(t.attrs[attr]));
+      }
+    }
+    if (/innerHTML|insertAdjacentHTML|document\.write|\beval\(/.test(read('review/review.js'))) {
+      fail('review/review.js', 'sets text with textContent only: no innerHTML, insertAdjacentHTML, document.write or eval');
+    }
+  }
+}
+
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exit(1);
