@@ -1,0 +1,84 @@
+/* The admin's confirm page (synapse#983). Colours come from /ds/css/tokens.css. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.review {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 24px;
+  background: var(--card-fill);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.review-brand {
+  margin: 0 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.review h1 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.review[data-tone="ok"] h1 { color: var(--success); }
+.review[data-tone="bad"] h1 { color: var(--error); }
+
+.review-summary {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.review-button {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--success);
+  color: var(--on-status);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Approve (green): dark ink. The system's --on-status is white in light mode,
+   about 2.3:1 on --success; --on-gradient is the same dark ink in light and
+   dark, about 7:1 on --success in both. */
+.review-button[data-tone="ok"] { color: var(--on-gradient); }
+.review-button[data-tone="bad"] { background: var(--error); }
+.review-button[hidden] { display: none; }
+.review-button:disabled { opacity: 0.6; cursor: default; }
+.review-button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+.review-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.review-note:empty, .review-summary:empty { display: none; }
