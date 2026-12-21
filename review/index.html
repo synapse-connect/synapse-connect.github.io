@@ -17,14 +17,22 @@
   <title>Review · Synapse</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
   <link rel="stylesheet" href="/ds/css/tokens.css?v=0.4.2" />
-  <link rel="stylesheet" href="/review/review.css?v=2026-12-20c" />
-  <script src="/review/review.js?v=2026-12-20c" defer></script>
+  <link rel="stylesheet" href="/review/review.css?v=2026-12-21a" />
+  <script src="/review/review.js?v=2026-12-21a" defer></script>
 </head>
 <body>
   <main class="review" aria-live="polite">
     <p class="review-brand">Synapse admin</p>
     <h1 id="heading">Checking the link…</h1>
     <p id="summary" class="review-summary"></p>
+    <!-- synapse#991: Approve and fix the name. Shown only when the server's preview carries a name. -->
+    <div id="name-fix" class="review-name" hidden>
+      <p class="review-name-current">On the profile now: <span id="name-current"></span></p>
+      <label for="name-first">First name</label>
+      <input id="name-first" type="text" maxlength="50" autocomplete="off" autocapitalize="words" spellcheck="false" />
+      <label for="name-last">Last name</label>
+      <input id="name-last" type="text" maxlength="50" autocomplete="off" autocapitalize="words" spellcheck="false" />
+    </div>
     <button id="confirm" type="button" class="review-button" hidden></button>
     <p id="note" class="review-note"></p>
     <noscript><p class="review-summary">This page needs JavaScript to confirm a review. Turn it on and open the link from the email again.</p></noscript>
