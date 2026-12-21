@@ -19,6 +19,11 @@
   var summary = document.getElementById('summary');
   var button = document.getElementById('confirm');
   var note = document.getElementById('note');
+  // synapse#991: the name boxes, for "Approve and fix the name" only.
+  var nameFix = document.getElementById('name-fix');
+  var nameCurrent = document.getElementById('name-current');
+  var nameFirst = document.getElementById('name-first');
+  var nameLast = document.getElementById('name-last');
 
   function show(view) {
     heading.textContent = view.heading;
@@ -26,6 +31,8 @@
     note.textContent = view.note || '';
     if (view.tone) main.setAttribute('data-tone', view.tone);
     else main.removeAttribute('data-tone');
+    // The boxes show only while a fix link waits for its button.
+    nameFix.hidden = !view.name;
     button.hidden = !view.button;
     if (view.button) {
       button.textContent = view.button;
@@ -95,6 +102,7 @@
       summary: ready.summary,
       button: ready.button,
       buttonTone: ready.tone,
+      name: !!ready.name,
       note: 'Nothing happens until you tap the button.' +
         (isNaN(expires) ? '' : ' Link expires ' + expires.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) + '.'),
     });
@@ -102,9 +110,19 @@
 
   button.addEventListener('click', function () {
     if (!ready || button.disabled) return;
+    var extra = {};
+    if (ready.name) {
+      extra.first = nameFirst.value.trim();
+      extra.last = nameLast.value.trim();
+      if (!extra.first || !extra.last) {
+        note.textContent = 'Fill in both names first.';
+        (extra.first ? nameLast : nameFirst).focus();
+        return;
+      }
+    }
     button.disabled = true;
     button.textContent = 'Working…';
-    post({}).then(showResult, function () {
+    post(extra).then(showResult, function () {
       // The decision may or may not have gone through. Trying again is safe:
       // a verification that was decided answers "Already Reviewed".
       showReady();
@@ -115,6 +133,11 @@
   post({ preview: '1' }).then(function (page) {
     if (page && page.ready === true) {
       ready = page;
+      if (ready.name) {
+        nameCurrent.textContent = ready.name.current || '(none)';
+        nameFirst.value = ready.name.first || '';
+        nameLast.value = ready.name.last || '';
+      }
       showReady();
     } else {
       showResult(page || {});

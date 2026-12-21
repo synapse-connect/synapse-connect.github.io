@@ -87,3 +87,22 @@ body {
 }
 
 .review-note:empty, .review-summary:empty { display: none; }
+
+/* synapse#991: the name boxes of "Approve and fix the name". */
+.review-name { margin: 0 0 20px; text-align: left; }
+.review-name[hidden] { display: none; }
+.review-name-current { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.review-name label { display: block; margin: 12px 0 4px; font-size: 13px; font-weight: 600; }
+.review-name input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+}
+.review-name input:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
