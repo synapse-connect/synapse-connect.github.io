@@ -1,12 +1,12 @@
 {
-  "version": "0.4.2",
-  "commit": "8a8a3ac",
+  "version": "0.4.4",
+  "commit": "9c53aea",
   "files": {
-    "ds/css/fonts.css": "ab6ceca9cd48e4a9eb1a8d6f6dd12e0761130cfaf89af27e1b02f58ba6a22933",
-    "ds/css/glass-icon.css": "8461af871df21d94f86412e52f1f214df7e4077b8c95a1c7658acea77b2f5b01",
-    "ds/css/synapse.css": "ec176e7da9656ce4156e314fdfde107e557bea9fcfd445408c18f02338caf24c",
-    "ds/css/tokens.css": "a463c7519b57e331bbc84d755e194c57f96284498265541f2c6051b02de110c1",
-    "ds/css/type.css": "29b86a23996cd5b00e0a25d75eddee84fffb75413f0bc3ff1a7210cbbe3f2452",
+    "ds/css/fonts.css": "0f5f6099adae5f8753b2b7951fec38e90a6baba24b3a699d74c8a343a88962de",
+    "ds/css/glass-icon.css": "5e65c12ea8ac1e6200895d9990fab1cdf5ae060bd5b548cc6a7137db76463f1b",
+    "ds/css/synapse.css": "98327a06cba6946953cf1f1116b5cdfdece02e39fbce35626c616254f6d1e697",
+    "ds/css/tokens.css": "a90a832ba942192073a45d5d72c976cf2a296b30b96c65dd1380e8026b3e432f",
+    "ds/css/type.css": "ebec2343b56a579179e55b91268f5da5c1ae1fc8f2f631b4cb447e3bd34884fe",
     "ds/fonts/SpaceMono-Regular.ttf": "4c322514d265062aa3f7fbd81f5b79391ccb74268e6a20600061e0ce33234f41",
     "ds/fonts/fraunces-latin-full-normal.woff2": "7e744849028e2219e2aa1bc467dc4032980dc4487c9c3da3010081cd72d3b103",
     "ds/fonts/inter-latin-400-normal.woff2": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
@@ -27,7 +27,8 @@
     "ds/icons/favicon-32.png": "506674145eea4e64777cc5fc96ea1fab1e417547c7053eec9c46ff4fbefbda15",
     "ds/icons/og-image.png": "bb9982388682450a54931c4f539b90688444931590a9d6d44c8719f9a1163a22",
     "ds/icons/og-share.png": "0b3528ee5af58686403ff8786c7078f97fbf4e4dbced843cd43f75b80d0490f2",
-    "ds/badges/app-store-badge.svg": "a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f"
+    "ds/badges/app-store-badge.svg": "a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f",
+    "ds/badges/google-play-badge.png": "f72611e2df8e88204009fd896d05d5e8e83c77009c63943bbffa169559934849"
   },
   "tokens": {
     "primary": "#5c73ff|#8b9aff",
