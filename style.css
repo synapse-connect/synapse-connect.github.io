@@ -1079,7 +1079,7 @@ h1.eyebrow { line-height: 1.6; }
 .store-badge img { display: block; height: 56px; width: auto; }
 /* Google's file carries its own clear space (41px of 250). The negative margin lines the badge up with Apple's
    at the same 56px; the 24px row gap keeps both stores' clear space. */
-.store-badge-play img { height: 83px; margin: -13.5px; }
+.store-badge-play img { width: 215px; max-width: none; height: 83px; margin: -13.5px; }
 .store-badge:hover { opacity: 0.88; }
 .store-badge:active { transform: translateY(1px); }
 .get-app-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
