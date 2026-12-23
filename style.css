@@ -914,6 +914,16 @@ h1.eyebrow { line-height: 1.6; }
   max-width: 280px;
   line-height: 1.55;
 }
+.footer-social {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.footer-social a { color: var(--on-band); font-size: 0.96rem; }
+.footer-social a:hover { color: var(--white); text-decoration: none; }
 
 .footer-col h4 {
   font-family: var(--sans);
