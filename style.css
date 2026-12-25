@@ -298,106 +298,6 @@ h1.eyebrow { line-height: 1.6; }
 }
 .btn-arrow:hover::after { transform: translateX(3px); }
 
-.waitlist-form {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.waitlist-input {
-  font-family: var(--sans);
-  font-size: 0.98rem;
-  letter-spacing: -0.005em;
-  color: var(--text);
-  background: var(--card-fill);
-  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
-  border-radius: var(--radius-pill);
-  padding: 14px 20px;
-  min-width: 240px;
-  flex: 1 1 240px;
-  line-height: 1;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.waitlist-input::placeholder { color: var(--text-secondary); }
-.waitlist-input:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-tint);
-}
-
-/* City or town picker (synapse#540) */
-.waitlist-place {
-  position: relative;
-  flex: 1 1 240px;
-  min-width: 240px;
-}
-.waitlist-place .waitlist-input { width: 100%; min-width: 0; }
-.waitlist-place-list {
-  position: absolute;
-  z-index: 20;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  margin: 0;
-  padding: 6px;
-  list-style: none;
-  text-align: left;
-  max-height: 280px;
-  overflow-y: auto;
-  background: var(--card-fill);
-  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
-  border-radius: 16px;
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--ink-fixed) 14%, transparent);
-}
-.waitlist-place-list li {
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  color: var(--text);
-  padding: 10px 14px;
-  border-radius: 10px;
-  cursor: pointer;
-}
-.waitlist-place-list li:hover,
-.waitlist-place-list li[aria-selected="true"] { background: var(--primary-tint); }
-.waitlist-place-list li.is-empty { color: var(--text-secondary); cursor: default; background: none; }
-
-/* Honeypot — hidden from humans, visible to bots that fill every field */
-.waitlist-hp {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.waitlist-success {
-  font-family: var(--sans);
-  font-weight: 500;
-  color: var(--text);
-  margin: 0;
-  padding: 14px 0;
-}
-
-.waitlist-status {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  margin: 10px 0 0;
-}
-.waitlist-status:empty { display: none; }
-.waitlist-status.is-error { color: color-mix(in srgb, var(--error) 72%, var(--text)); }
-
-.waitlist-block { margin-bottom: 1.25rem; }
-
-.waitlist-note {
-  margin: 10px 0 0;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.waitlist-done p { margin: 0 0 14px; color: var(--text-secondary); }
-.waitlist-done .waitlist-success { padding: 0; margin-bottom: 6px; color: var(--text); }
-
 .founding-offer {
   display: inline-block;
   margin: 0 0 1.25rem;
@@ -989,8 +889,6 @@ h1.eyebrow { line-height: 1.6; }
 .cta-band-inner { max-width: 620px; text-align: center; }
 .cta-band h2 { margin-bottom: 1rem; }
 .cta-band-lede { font-size: 1.12rem; color: var(--text-secondary); margin: 0 0 28px; }
-.cta-band .waitlist-block { margin: 0 auto; max-width: 540px; }
-.cta-band .waitlist-form { justify-content: center; }
 
 .plan-label {
   font-family: var(--sans);

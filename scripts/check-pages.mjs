@@ -24,7 +24,7 @@ const PAGES = [
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const NO_SEO_CHECKS = new Set(['404.html']); // title, description, canonical, sitemap
 const BANNED_WORDS = ['Cleveland', 'Boston', 'Research Triangle'];
-const ENDPOINT = 'functions/v1/join-waitlist';
+const RETIRED = /join-waitlist|waitlist\.js|class="[^"]*\bwaitlist-/; // the waitlist closed (synapse#1056)
 
 // Dark mode (card #585). Every page carries the same no-flash snippet, switch and colour file.
 const THEME_SNIPPET = `<script data-cfasync="false">(function(){try{var t=localStorage.getItem('synapse-theme');if(t==='light'||t==='dark'){var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t}}catch(e){}})();</script>`;
@@ -242,10 +242,7 @@ for (const { file, url } of PAGES) {
     seen.add(t.attrs.id);
   }
 
-  const hasBlock = tags.some((t) => (t.attrs.class || '').split(/\s+/).includes('waitlist-block'));
-  const sharedLoads = tags.filter((t) => t.name === 'script' && /^\/waitlist\.js(?:\?.*)?$/.test(t.attrs.src || '')).length;
-  if (hasBlock && sharedLoads !== 1) fail(file, `.waitlist-block but ${sharedLoads} /waitlist.js scripts, expected exactly 1`);
-  if (html.includes(ENDPOINT)) fail(file, 'contains join-waitlist endpoint');
+  if (RETIRED.test(html)) fail(file, 'still uses the retired waitlist');
 
   for (const t of tags) {
     for (const attr of ['href', 'src']) {
@@ -257,12 +254,6 @@ for (const { file, url } of PAGES) {
 
   const text = visibleText(html);
   for (const word of BANNED_WORDS) if (text.includes(word)) fail(file, `page text contains "${word}"`);
-}
-
-if (existsSync(join(ROOT, 'waitlist.js'))) {
-  for (const m of read('waitlist.js').matchAll(/fetch\(\s*'([^']*)'/g)) {
-    if (!m[1].startsWith('/') && !m[1].startsWith('https://')) fail('waitlist.js', `fetch('${m[1]}') must start with / or https://`);
-  }
 }
 
 // Only declaration values are checked (the innermost {…} blocks), so id and class selectors never trip it.
