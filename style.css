@@ -182,7 +182,7 @@ p {
 
 .hero {
   position: relative;
-  padding: clamp(80px, 11vw, 160px) 28px clamp(70px, 9vw, 130px);
+  padding: clamp(20px, 2.75vw, 40px) 28px clamp(70px, 9vw, 130px);
   overflow: hidden;
   background: var(--background);
 }
