@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="A verified dating community for clinicians and care teams. Credentials checked. Schedules respected." />
   <meta name="twitter:image" content="https://synapsematches.com/ds/icons/og-share.png" />
   <meta name="twitter:image:alt" content="Synapse share card: &quot;Dating, designed for your hours.&quot; beside the white neuron mark on a blue gradient" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Load the Google Fonts CSS without blocking first paint; text shows in the fallback face until it arrives. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" /></noscript>
+  <link rel="preload" as="font" type="font/woff2" href="/ds/fonts/fraunces-latin-full-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/ds/fonts/inter-latin-400-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/ds/css/fonts.css?v=0.4.4" />
   <link rel="stylesheet" href="/ds/css/tokens.css?v=0.4.4" />
   <link rel="stylesheet" href="style.css?v=2026-12-26a" />
+  <link rel="stylesheet" href="/home.css?v=2026-12-31a" />
   <script src="/theme.js?v=2026-10-30a" defer></script>
   <script src="/get-app.js" defer></script>
+  <script src="/week.js?v=2026-12-31a" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -99,413 +99,239 @@
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <h1 id="hero-title" class="eyebrow">The dating app for healthcare workers</h1>
-          <p class="hero-title">Dating, designed for <span class="accent">your hours.</span></p>
-          <p class="lede">
-            A verified community for nurses, physicians, pharmacists, PAs, therapists, healthcare students, and the people who keep
-            hospitals running. Credentials checked. Schedules respected. Conversations that go somewhere.
-          </p>
-          <div class="get-app get-app-store">
-            <div class="get-app-row">
-            <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6774554103?pt=128940506&amp;ct=website&amp;mt=8"><img src="/ds/badges/app-store-badge.svg" width="168" height="56" alt="Download on the App Store" /></a>
-            <a class="store-badge store-badge-play" href="https://play.google.com/store/apps/details?id=com.synapsematches.app&amp;referrer=utm_source%3Dwebsite"><img src="/ds/badges/google-play-badge.png" width="215" height="83" alt="Get it on Google Play" /></a>
-            <div class="get-app-qr">
-              <img src="/assets/app-store-qr.svg" width="88" height="88" loading="lazy" decoding="async" alt="QR code that opens Synapse on the App Store" />
-              <p>Or scan with your iPhone camera</p>
-            </div>
-            </div>
-            <p class="get-app-note">Free on iPhone and Android.</p>
-          </div>
-          <p class="founding-offer">The first 500 verified members get <strong>3 months of Synapse+ free</strong>.</p>
-          <p class="hero-meta">Founded by Jay Patel, PharmD, and Nishtha Gupta, MD</p>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-glow" aria-hidden="true"></div>
-          <div class="app-tour" role="region" aria-roledescription="carousel" aria-label="A look inside the Synapse app">
-            <div class="app-tour-track" tabindex="0">
-              <figure class="app-tour-slide" aria-roledescription="slide" aria-label="1 of 6: Discover">
-                <div class="app-tour-phone"><img src="assets/app/discover-priya.webp" width="520" height="1131" fetchpriority="high" decoding="async" alt="Synapse app, discover screen. Swipe through verified healthcare workers near you."></div>
-                <figcaption>Swipe through verified healthcare workers near you.</figcaption>
-              </figure>
-              <figure class="app-tour-slide" aria-roledescription="slide" aria-label="2 of 6: Profile">
-                <div class="app-tour-phone"><img src="assets/app/profile-marcus.webp" width="520" height="1131" loading="lazy" decoding="async" alt="Synapse app, profile screen. Tap a card to see their full profile and prompts."></div>
-                <figcaption>Tap a card to see their full profile and prompts.</figcaption>
-              </figure>
-              <figure class="app-tour-slide" aria-roledescription="slide" aria-label="3 of 6: Schedule">
-                <div class="app-tour-phone"><img src="assets/app/schedule.webp" width="520" height="1131" loading="lazy" decoding="async" alt="Synapse app, schedule screen. Mark when you’re free between shifts."></div>
-                <figcaption>Mark when you’re free between shifts.</figcaption>
-              </figure>
-              <figure class="app-tour-slide" aria-roledescription="slide" aria-label="4 of 6: Find a time">
-                <div class="app-tour-phone"><img src="assets/app/times.webp" width="520" height="1131" loading="lazy" decoding="async" alt="Synapse app, find a time screen. Synapse finds the times you’re both actually free."></div>
-                <figcaption>Synapse finds the times you’re both actually free.</figcaption>
-              </figure>
-              <figure class="app-tour-slide" aria-roledescription="slide" aria-label="5 of 6: Chat">
-                <div class="app-tour-phone"><img src="assets/app/chat.webp" width="520" height="1131" loading="lazy" decoding="async" alt="Synapse app, chat screen. Chat, then turn it into a real date."></div>
-                <figcaption>Chat, then turn it into a real date.</figcaption>
-              </figure>
-              <figure class="app-tour-slide" aria-roledescription="slide" aria-label="6 of 6: Matches">
-                <div class="app-tour-phone"><img src="assets/app/matches.webp" width="520" height="1131" loading="lazy" decoding="async" alt="Synapse app, matches screen. All your matches and conversations in one place."></div>
-                <figcaption>All your matches and conversations in one place.</figcaption>
-              </figure>
-            </div>
-            <div class="app-tour-controls">
-              <button class="app-tour-arrow" type="button" data-dir="-1" aria-label="Previous screen">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <div class="app-tour-dots" role="group" aria-label="Choose a screen"></div>
-              <button class="app-tour-arrow" type="button" data-dir="1" aria-label="Next screen">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
+    <section class="top" aria-labelledby="hero-title">
+      <p class="top-line">Dating, designed for your hours.</p>
+      <h1 id="hero-title">The dating app for healthcare workers</h1>
+      <div class="get-app-row">
+        <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6774554103?pt=128940506&amp;ct=website&amp;mt=8"><img src="/ds/badges/app-store-badge.svg" width="168" height="56" alt="Download on the App Store" /></a>
+        <a class="store-badge store-badge-play" href="https://play.google.com/store/apps/details?id=com.synapsematches.app&amp;referrer=utm_source%3Dwebsite"><img src="/ds/badges/google-play-badge.png" width="215" height="83" alt="Get it on Google Play" /></a>
       </div>
     </section>
 
-    <section class="section section-paper" id="why" aria-labelledby="why-title">
-      <div class="section-inner">
-        <div class="section-head">
-          <p class="eyebrow">Two pillars</p>
-          <h2 id="why-title">Built around the two things every dating app misses for healthcare.</h2>
-        </div>
-        <div class="pillars">
-          <article class="pillar">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <h3>Credentialed, not claimed.</h3>
-            <p>Every clinician is verified: an NPI is checked against the national registry, or a person on our team reviews your license. Identity is confirmed by matching a government ID to a selfie. "I work in healthcare" doesn't cut it here.</p>
-            <dl class="pillar-detail">
-              <div class="kv"><dt>Clinicians</dt><dd>NPI registry lookup</dd></div>
-              <div class="kv"><dt>Licensed roles</dt><dd>State license photo review</dd></div>
-              <div class="kv"><dt>Students</dt><dd>.edu email or student ID</dd></div>
-              <div class="kv"><dt>Identity</dt><dd>ID-to-selfie match</dd></div>
-            </dl>
-          </article>
-          <article class="pillar">
-            <div class="pillar-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            </div>
-            <h3>Your schedule, not theirs.</h3>
-            <p>Mark the times you're usually free between shifts. When you match, Synapse compares both schedules and suggests times you're both genuinely free — neither of you sees the other's full schedule.</p>
-            <dl class="pillar-detail">
-              <div class="kv"><dt>Schedule</dt><dd>Mornings, afternoons, and evenings, day by day</dd></div>
-              <div class="kv"><dt>Find a time</dt><dd>The windows you're both free</dd></div>
-              <div class="kv"><dt>Privacy</dt><dd>Only shared windows are shown, never your schedule</dd></div>
-            </dl>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-cream" id="how" aria-labelledby="how-title">
-      <div class="section-inner">
-        <div class="section-head">
-          <p class="eyebrow">How it works</p>
-          <h2 id="how-title">Four steps from sign-up to a first date that actually happens.</h2>
-        </div>
-        <ol class="steps">
-          <li>
-            <span class="step-num">01</span>
-            <div>
-              <h3>Verify your credentials and your face.</h3>
-              <p>Confirm your role with your NPI, a license photo, or, if you're a student, a .edu email or student ID. Then add a government ID and a quick selfie — compared by AWS Rekognition's facial similarity model if you consent, or by a person if you'd rather. With the automatic match, NPI holders can be approved in minutes. A .edu email is confirmed automatically, and a person reviews student IDs, license photos and anyone who chooses a person for the face check, usually within a day or two.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num">02</span>
-            <div>
-              <h3>Build a profile that respects the work.</h3>
-              <p>Photos, prompts, and what kind of relationship you're looking for. Sign in with Apple, Google, or email — others see your role and a verified badge, never your license details or ID.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num">03</span>
-            <div>
-              <h3>Mark your schedule.</h3>
-              <p>In the Schedule tab, tick the mornings, afternoons, and evenings you're usually free. Once you match, Synapse uses both schedules to suggest times that actually work — not a 7pm Tuesday you'll never make.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num">04</span>
-            <div>
-              <h3>Match, then meet.</h3>
-              <p>When there's a mutual signal, you get venue ideas near a comfortable midpoint and times pulled straight from where your schedules overlap, plus AI-generated icebreakers if your match has turned them on. From there, it's your call.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section-ink" id="trust" aria-labelledby="trust-title">
-      <div class="section-inner">
-        <div class="section-head">
-          <p class="eyebrow">Verification</p>
-          <h2 id="trust-title">Healthcare-grade trust, by default.</h2>
-          <p>The verification flow is the whole point. Here's exactly what we check and how.</p>
-        </div>
-        <div class="trust-grid">
+    <section class="week" aria-labelledby="week-title">
+      <div class="week-inner">
+        <div class="week-head">
           <div>
-            <ul class="trust-list">
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                <div>
-                  <strong>NPI registry lookup</strong>
-                  <span>Clinician NPIs are checked against the NPPES public registry maintained by CMS. The NPI must be active, and its name must match the name on your government ID.</span>
-                </div>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                <div>
-                  <strong>License review</strong>
-                  <span>If you verify with a license photo instead of an NPI, as most nurses do, a person on our team reviews it. Expired licenses don't clear.</span>
-                </div>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                <div>
-                  <strong>Identity match</strong>
-                  <span>A government photo ID is compared to a selfie. With your consent, AWS Rekognition's facial similarity model does the comparison: strong matches pass, and borderline cases go to a person. Or choose a person from the start.</span>
-                </div>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                <div>
-                  <strong>Encrypted at rest, access-controlled</strong>
-                  <span>Government ID photos and verification selfies are stored encrypted and access-controlled, and deleted within 30 days of the verification decision, or right away if you delete your account.</span>
-                </div>
-              </li>
-            </ul>
+            <h2 id="week-title">When are you usually free?</h2>
+            <p>Tap the times that fit around your shifts. Neither of you sees the other’s schedule.</p>
+          </div>
+          <div class="shifts" role="group" aria-label="Fill in a typical week">
+            <button type="button" data-shift="days" aria-pressed="true">Day shifts</button>
+            <button type="button" data-shift="nights" aria-pressed="false">Nights</button>
+            <button type="button" data-shift="rotating" aria-pressed="false">Rotating</button>
+            <button type="button" data-shift="clear" aria-pressed="false">Clear</button>
+          </div>
+        </div>
+        <div class="board" role="group" aria-label="Times you’re usually free">
+          <span class="corner" aria-hidden="true"></span>
+          <span class="day" aria-hidden="true">Mon</span>
+          <span class="day" aria-hidden="true">Tue</span>
+          <span class="day" aria-hidden="true">Wed</span>
+          <span class="day" aria-hidden="true">Thu</span>
+          <span class="day" aria-hidden="true">Fri</span>
+          <span class="day" aria-hidden="true">Sat</span>
+          <span class="day" aria-hidden="true">Sun</span>
+          <span class="band">Morning <small>7–11 am</small></span>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Monday morning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Tuesday morning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Wednesday morning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Thursday morning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Friday morning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Saturday morning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="true" aria-label="Sunday morning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <span class="band">Afternoon <small>11 am–4 pm</small></span>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Monday afternoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Tuesday afternoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Wednesday afternoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="true" aria-label="Thursday afternoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Friday afternoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="true" aria-label="Saturday afternoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="true" aria-label="Sunday afternoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <span class="band">Evening <small>4–11 pm</small></span>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Monday evening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Tuesday evening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot both" aria-pressed="true" aria-label="Wednesday evening, you’re both free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot both" aria-pressed="true" aria-label="Thursday evening, you’re both free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Friday evening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot both" aria-pressed="true" aria-label="Saturday evening, you’re both free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" class="slot" aria-pressed="false" aria-label="Sunday evening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+        </div>
+        <div class="answer">
+          <img class="answer-face" src="assets/app/marcus-face.webp" width="192" height="192" alt="" />
+          <div>
+            <p class="answer-times" role="status">You’re both free Wednesday, Thursday and Saturday evenings.</p>
+            <p class="answer-who">Marcus, ICU nurse. A made-up match, so you can try it.</p>
+          </div>
+          <a class="answer-go" href="https://apps.apple.com/app/apple-store/id6774554103?pt=128940506&amp;ct=website_try&amp;mt=8" data-get-app>Get the app</a>
+        </div>
+        <div aria-hidden="true">
+          <img class="marker" src="assets/app/marcus-face.webp" width="192" height="192" alt="" />
+          <img class="marker" src="assets/app/marcus-face.webp" width="192" height="192" alt="" />
+          <img class="marker" src="assets/app/marcus-face.webp" width="192" height="192" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="who" id="why" aria-labelledby="who-title">
+      <div class="who-inner">
+        <h2 id="who-title">For nurses, physicians, pharmacists, PAs, therapists, healthcare students and the people who keep hospitals running.</h2>
+        <div class="who-notes">
+          <div>
+            <p>When you match, Find a time compares both schedules and suggests up to three times you’re both free.</p>
+            <p>Every profile is verified before it appears: a healthcare credential or school check, and a selfie matched to a government ID. <a href="/verification/">How verification works</a></p>
           </div>
           <div>
-            <ul class="trust-list">
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                <div>
-                  <strong>Profile photos stay separate from ID</strong>
-                  <span>The name on your NPI record or license must match your name. Your verification selfie and ID are stored separately and never appear on your profile.</span>
-                </div>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                <div>
-                  <strong>Specific feedback on rejection</strong>
-                  <span>If verification doesn't clear, you'll get a structured reason (clinical credential, identity match, or both) so you know exactly what to re-submit.</span>
-                </div>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                <div>
-                  <strong>Roles we verify</strong>
-                  <span>Physicians, residents, nurses, NPs, PAs, pharmacists, PTs, OTs, other licensed clinicians, and healthcare students — each by the appropriate credential (NPI, license photo, or, for students, a .edu email or student ID).</span>
-                </div>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                <div>
-                  <strong>Delete on request</strong>
-                  <span>You can delete your account from inside the app at any time. We remove your profile, messages, photos, and verification documents within 30 days, save where law requires retention.</span>
-                </div>
-              </li>
-            </ul>
+            <p><strong>The first 500 verified members get 3 months of Synapse+ free.</strong></p>
+            <p>Free on iPhone and Android.</p>
           </div>
-        </div>
-        <p><a class="text-link" href="/verification/">Full details &rarr;</a></p>
-      </div>
-    </section>
-
-
-    <section class="section section-cream cta-band" id="join" aria-labelledby="join-title">
-      <div class="section-inner cta-band-inner">
-        <p class="eyebrow">Launch offer</p>
-        <h2 id="join-title">Synapse is live on iPhone and Android.</h2>
-        <p class="cta-band-lede">The first 500 verified members get 3 months of Synapse+ free.</p>
-        <div class="get-app">
-          <div class="get-app-buttons">
-            <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6774554103?pt=128940506&amp;ct=website&amp;mt=8">Download on the App Store</a>
-            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.synapsematches.app&amp;referrer=utm_source%3Dwebsite">Get it on Google Play</a>
-          </div>
-          <p class="get-app-note">Free on iPhone and Android.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-paper" id="about" aria-labelledby="about-title">
-      <div class="section-inner section-prose">
-        <p class="eyebrow">About</p>
-        <h2 id="about-title">Built by a pharmacist and a physician who get it.</h2>
-        <p class="about-body">
-          Synapse was started by a pharmacist and a physician who know what dating looks like around rotating shifts,
-          weekend coverage, and holidays spent at the hospital. We watched friends and coworkers give up on
-          apps that didn't account for 12-hour shifts, or that let anyone claim a credential they don't hold.
-        </p>
-        <p class="about-body">
-          So we built the dating app we wished we had: calm, credible, and respectful of time you don't
-          have much of.
-        </p>
-        <ul class="founders" aria-label="Founders">
-          <li class="founder">
-            <p class="founder-name">Jay Patel</p>
-            <p class="founder-cred">PharmD, MS-ACI</p>
-            <p class="founder-role">Co-founder · Pharmacist</p>
-          </li>
-          <li class="founder">
-            <p class="founder-name">Nishtha Gupta</p>
-            <p class="founder-cred">MD</p>
-            <p class="founder-role">Co-founder · Physician</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section plus" id="plus" aria-labelledby="plus-title">
-      <div class="section-inner">
-        <div class="plus-card">
-          <div>
-            <span class="plus-tag">Synapse+</span>
-            <h2 id="plus-title">See who already likes you.</h2>
-            <p>Synapse is free to join, and free covers everything you need to meet someone. Synapse+ is an optional subscription for when you want to skip the guesswork. No manipulation, no engagement loops.</p>
-            <h3 class="plan-label">Free</h3>
-            <ul class="plus-features plan-free">
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Every member verified: credential check and ID-to-selfie match.</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>All filters, including occupation and sub-specialty.</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>3 likes a day.</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Unlimited messaging with your matches.</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>AI icebreakers to start the conversation.</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Suggested date times that fit both your shifts.</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>1 Spark a month.</span>
-              </li>
-            </ul>
-            <h3 class="plan-label">Synapse+ adds</h3>
-            <ul class="plus-features">
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>See who already likes you.</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Unlimited likes.</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>10 Sparks a month to stand out on the profiles that matter.</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Rewind: undo your last pass.</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>A monthly Boost: show up first in your area for 30 minutes.</span>
-              </li>
-            </ul>
-            <p class="plan-safety">Safety tools, blocking, reporting and verification are always free.</p>
-          </div>
-          <aside class="plus-price" aria-label="Synapse+ pricing">
-            <div class="amount"><sup>$</sup>24.99</div>
-            <span class="period">per month, cancel anytime</span>
-            <p class="plan-options">$59.99 for 3 months<br>$119.99 a year <span class="plan-save">Save 60%</span></p>
-            <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6774554103?pt=128940506&amp;ct=website&amp;mt=8" data-get-app>Get the app</a>
-            <p class="plus-founding">The first 500 verified members get 3 months free.</p>
-            <p class="fine">Billed through the App Store or Google Play. Manage or cancel from your device's Subscriptions settings.</p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-cream" id="faq" aria-labelledby="faq-title">
-      <div class="section-inner">
-        <div class="section-head">
-          <p class="eyebrow">FAQ</p>
-          <h2 id="faq-title">Questions, answered.</h2>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item">
-            <h3>Who can join Synapse?</h3>
-            <p>Synapse is for verified healthcare workers aged 18 and over: physicians, residents, nurses, NPs, PAs, pharmacists, PTs, OTs, other licensed clinicians, and healthcare students. Each person verifies with the credential that fits their role.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How does Synapse verify healthcare workers?</h3>
-            <p>Clinicians with an NPI are checked against the NPPES registry maintained by CMS. If you verify with a state license photo instead, as most nurses do, a person on our team reviews it. Students use a .edu email or student ID. Everyone also matches a government photo ID to a selfie.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Does Synapse run background checks?</h3>
-            <p>No. We check professional credentials and confirm identity, but those checks don't reveal criminal history. Use your own judgment with everyone you meet. Blocking, reporting, and other safety tools are always free.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Is Synapse free?</h3>
-            <p>Yes. Free covers everything you need to meet someone: 3 likes a day, every filter, unlimited messaging with matches, and suggested date times. Synapse+ is optional, at $24.99 a month, $59.99 for 3 months, or $119.99 a year, billed through the App Store or Google Play. The first 500 verified members get 3 months of Synapse+ free.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Can my matches see my work schedule?</h3>
-            <p>No. You mark the times you're usually free, and Synapse compares both schedules when you match. Your match only sees the windows you're both free, never your full schedule.</p>
-          </div>
-          <div class="faq-item">
-            <h3>What happens to my ID and selfie?</h3>
-            <p>Government ID photos and verification selfies are stored encrypted and access-controlled, never appear on your profile, and are deleted within 30 days of the verification decision, or right away if you delete your account.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Where is Synapse available?</h3>
-            <p>Everywhere in the US at once, not city by city. Synapse is on the App Store for iPhone and on Google Play for Android.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-paper cta-band" id="join-final" aria-labelledby="join-final-title">
-      <div class="section-inner cta-band-inner">
-        <p class="eyebrow">Get Synapse</p>
-        <h2 id="join-final-title">Dating that fits your shifts starts here.</h2>
-        <p class="cta-band-lede">Free to join. The first 500 verified members get 3 months of Synapse+ free.</p>
-        <div class="get-app get-app-store">
-          <div class="get-app-row">
-          <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6774554103?pt=128940506&amp;ct=website&amp;mt=8"><img src="/ds/badges/app-store-badge.svg" width="168" height="56" alt="Download on the App Store" /></a>
-          <a class="store-badge store-badge-play" href="https://play.google.com/store/apps/details?id=com.synapsematches.app&amp;referrer=utm_source%3Dwebsite"><img src="/ds/badges/google-play-badge.png" width="215" height="83" alt="Get it on Google Play" /></a>
           <div class="get-app-qr">
             <img src="/assets/app-store-qr.svg" width="88" height="88" loading="lazy" decoding="async" alt="QR code that opens Synapse on the App Store" />
-            <p>Or scan with your iPhone camera</p>
+            <p>Scan with your iPhone camera</p>
           </div>
-          </div>
-          <p class="get-app-note">Free on iPhone and Android.</p>
         </div>
       </div>
     </section>
 
-    <section class="section section-cream" id="contact" aria-labelledby="contact-title">
-      <div class="section-inner">
-        <div class="section-head">
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">Get in touch.</h2>
+    <section class="proof" id="trust" aria-labelledby="trust-title">
+      <div class="proof-inner">
+        <figure class="proof-card">
+          <img src="assets/app/nicole.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Nicole, a sample Synapse member" />
+          <figcaption>
+            <span class="proof-name">Nicole, 31 <span class="proof-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2 4 5v6.2c0 4.9 3.3 9.3 8 10.8 4.7-1.5 8-5.9 8-10.8V5l-8-3Zm-1.2 13.6-3.300-3.300 1.400-1.400 1.900 1.900 4.300-4.300 1.400 1.400-5.700 5.700Z"/></svg>Verified</span></span>
+            <span>Pharmacist, sample profile</span>
+          </figcaption>
+        </figure>
+        <div>
+          <h2 id="trust-title">How Synapse verifies healthcare workers</h2>
+          <p class="proof-lede">Every profile is checked before it appears. You see someone’s role because we confirmed it.</p>
+          <ul class="proof-checks">
+            <li><strong>The credential is real.</strong> <span>An NPI must be active in the NPPES registry maintained by CMS. A license photo is reviewed by a person on our team, and expired ones don’t clear. Students use a .edu email or student ID.</span></li>
+            <li><strong>The name matches.</strong> <span>The name on the NPI record or license must match the name on a government ID.</span></li>
+            <li><strong>The face matches.</strong> <span>A selfie is compared to the ID photo, by AWS Rekognition if you consent or by a person if you’d rather. Borderline cases always go to a person.</span></li>
+          </ul>
         </div>
-        <dl class="contact-grid">
-          <div class="contact-item">
-            <dt>General, privacy &amp; compliance, partnerships</dt>
-            <dd><a href="mailto:help@synapsematches.com">help@synapsematches.com</a></dd>
+      </div>
+      <div class="proof-inner proof-facts">
+        <p><strong>How long it takes.</strong> With the automatic match, NPI holders can be approved in minutes. Anything a person reviews usually takes a day or two. If something doesn’t clear, we tell you what to send again.</p>
+        <p><strong>What matches see.</strong> Your role and a verified badge. Never your NPI, license, ID or verification selfie.</p>
+        <p><strong>What happens to your ID.</strong> It’s stored encrypted, then deleted within 30 days of the decision, or right away if you delete your account. <a href="/verification/">Verification in full</a></p>
+      </div>
+    </section>
+
+    <section class="tour" id="how" aria-labelledby="how-title">
+      <div class="tour-inner">
+        <h2 id="how-title">From first like to first date</h2>
+        <div class="tour-screens" role="region" aria-label="Screens from the Synapse app" tabindex="0">
+          <figure>
+            <img src="assets/app/discover-maya.webp" width="800" height="1739" loading="lazy" decoding="async" alt="Discover screen showing Maya, 25, a verified medical student. Sample profile." />
+            <figcaption><strong>Meet someone nearby.</strong> Every profile is a verified healthcare worker or student. Filter by occupation and specialty.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/app/chat-941.webp" width="520" height="1131" loading="lazy" decoding="async" alt="Chat screen where two matches agree on a walk on Thursday evening. Sample conversation." />
+            <figcaption><strong>Talk before you meet.</strong> Send photos, video and voice notes. AI icebreakers help if your match has turned them on.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/app/times-941.webp" width="520" height="1131" loading="lazy" decoding="async" alt="Find a Time screen suggesting Thursday evening, Saturday evening and Saturday afternoon." />
+            <figcaption><strong>Make a plan that holds.</strong> Find a time suggests when you’re both free, and Find a spot suggests places near a midpoint.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="plans" id="plus" aria-labelledby="plus-title">
+      <div class="plans-inner">
+        <h2 id="plus-title">Free covers everything you need to meet someone</h2>
+        <div class="plans-pair">
+          <div class="plan">
+            <h3>Free</h3>
+            <p class="plan-price">$0</p>
+            <ul>
+              <li>5 likes a day</li>
+              <li>Every filter, including occupation and specialty</li>
+              <li>Unlimited messaging with your matches</li>
+              <li>Find a time and date spot ideas</li>
+              <li>AI icebreakers, when your match has turned them on</li>
+              <li>1 Spark a month, to stand out to someone</li>
+            </ul>
+            <p class="plan-note">Verification, safety tools, blocking and reporting are always free.</p>
           </div>
-        </dl>
+          <div class="plan plan-up">
+            <h3>Synapse+</h3>
+            <p class="plan-price">$24.99 <span>a month</span></p>
+            <p class="plan-other">$59.99 for 3 months, or $119.99 a year (save 60%)</p>
+            <p class="plan-adds">Everything in Free, plus:</p>
+            <ul>
+              <li>See who already likes you</li>
+              <li>Unlimited likes</li>
+              <li>10 Sparks a month</li>
+              <li>Rewind your last pass</li>
+              <li>A monthly Boost, which shows you first in your area for 30 minutes</li>
+            </ul>
+            <p class="plan-offer">The first 500 verified members get 3 months of Synapse+ free.</p>
+            <p class="plan-note">Optional. Billed through the App Store or Google Play. Cancel anytime in your device’s Subscriptions settings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ask" id="faq" aria-labelledby="faq-title">
+      <div class="ask-inner">
+        <h2 id="faq-title">Questions, answered</h2>
+        <div class="ask-list">
+          <details open>
+            <summary><h3>Who can join Synapse?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Synapse is for verified healthcare workers aged 18 and over: physicians, residents, nurses, NPs, PAs, pharmacists, PTs, OTs, other licensed clinicians, and healthcare students. Each person verifies with the credential that fits their role.</p>
+          </details>
+          <details>
+            <summary><h3>How does Synapse verify healthcare workers?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Clinicians with an NPI are checked against the NPPES registry maintained by CMS. If you verify with a state license photo instead, as most nurses do, a person on our team reviews it. Students use a .edu email or student ID. Everyone also matches a government photo ID to a selfie.</p>
+          </details>
+          <details>
+            <summary><h3>Does Synapse run background checks?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>No. We check professional credentials and confirm identity, but those checks don’t reveal criminal history. Use your own judgment with everyone you meet. Blocking, reporting, and other safety tools are always free.</p>
+          </details>
+          <details>
+            <summary><h3>Is Synapse free?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Yes. Free covers everything you need to meet someone: 5 likes a day, every filter, unlimited messaging with matches, and suggested date times. Synapse+ is optional, at $24.99 a month, $59.99 for 3 months, or $119.99 a year, billed through the App Store or Google Play. The first 500 verified members get 3 months of Synapse+ free.</p>
+          </details>
+          <details>
+            <summary><h3>Can my matches see my work schedule?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>No. You mark the times you’re usually free, and Synapse compares both schedules when you match. Your match only sees the windows you’re both free, never your full schedule.</p>
+          </details>
+          <details>
+            <summary><h3>What happens to my ID and selfie?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Government ID photos and verification selfies are stored encrypted and access-controlled, never appear on your profile, and are deleted within 30 days of the verification decision, or right away if you delete your account.</p>
+          </details>
+          <details>
+            <summary><h3>Where is Synapse available?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>Everywhere in the US at once, not city by city. Synapse is on the App Store for iPhone and on Google Play for Android.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="made" id="about" aria-labelledby="about-title">
+      <div class="made-inner">
+        <h2 id="about-title">Built by a pharmacist and a physician</h2>
+        <div>
+          <p>Synapse was started by two people who know what dating looks like around rotating shifts, weekend coverage and holidays spent at the hospital. We watched friends and coworkers give up on apps that didn’t account for 12-hour shifts, or that let anyone claim a credential they don’t hold.</p>
+          <p>So we built the dating app we wished we had: calm, credible, and respectful of time you don’t have much of.</p>
+          <p class="made-names"><strong>Jay Patel, PharmD, MS-ACI</strong> and <strong>Nishtha Gupta, MD</strong>, co-founders</p>
+          <p id="contact">Questions, privacy or partnerships: <a href="mailto:help@synapsematches.com">help@synapsematches.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="finish" id="join" aria-labelledby="join-title">
+      <h2 id="join-title">Dating that fits your shifts starts here.</h2>
+      <p>Free on iPhone and Android, everywhere in the US.</p>
+      <div class="get-app-row">
+        <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6774554103?pt=128940506&amp;ct=website&amp;mt=8"><img src="/ds/badges/app-store-badge.svg" width="168" height="56" loading="lazy" alt="Download on the App Store" /></a>
+        <a class="store-badge store-badge-play" href="https://play.google.com/store/apps/details?id=com.synapsematches.app&amp;referrer=utm_source%3Dwebsite"><img src="/ds/badges/google-play-badge.png" width="215" height="83" loading="lazy" alt="Get it on Google Play" /></a>
+        <div class="get-app-qr">
+          <img src="/assets/app-store-qr.svg" width="88" height="88" loading="lazy" decoding="async" alt="QR code that opens Synapse on the App Store" />
+          <p>Scan with your iPhone camera</p>
+        </div>
       </div>
     </section>
   </main>
@@ -561,51 +387,6 @@
     </div>
   </footer>
 
-  <script>
-    // Hero app tour: native horizontal scroll-snap does the swiping; this adds arrows and dots.
-    (function () {
-      var tour = document.querySelector('.app-tour');
-      if (!tour) return;
-      var track = tour.querySelector('.app-tour-track');
-      var slides = Array.prototype.slice.call(track.children);
-      var dotsWrap = tour.querySelector('.app-tour-dots');
-      var dots = slides.map(function (slide, i) {
-        var dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'app-tour-dot';
-        dot.setAttribute('aria-label', 'Show ' + slide.getAttribute('aria-label').replace(/^\d+ of \d+: /, ''));
-        dot.addEventListener('click', function () { go(i); });
-        dotsWrap.appendChild(dot);
-        return dot;
-      });
-      var current = 0;
-      var pending = null; // slide we're animating to, so quick repeat clicks keep counting
-      function go(i) {
-        i = (i + slides.length) % slides.length;
-        pending = i;
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce ? 'instant' : 'smooth' });
-      }
-      function update() {
-        var i = Math.round(track.scrollLeft / track.clientWidth);
-        current = Math.max(0, Math.min(slides.length - 1, i));
-        if (current === pending) pending = null;
-        dots.forEach(function (d, k) { d.setAttribute('aria-current', k === current ? 'true' : 'false'); });
-        slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === current ? 'false' : 'true'); });
-      }
-      tour.querySelectorAll('.app-tour-arrow').forEach(function (btn) {
-        btn.addEventListener('click', function () { go((pending !== null ? pending : current) + Number(btn.getAttribute('data-dir'))); });
-      });
-      track.addEventListener('keydown', function (e) {
-        var base = pending !== null ? pending : current;
-        if (e.key === 'ArrowRight') { e.preventDefault(); go(base + 1); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); go(base - 1); }
-      });
-      var raf;
-      track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
-      update();
-    })();
-  </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bf261370e2ad4e2380d12c57f0178c21"}'></script><!-- End Cloudflare Web Analytics -->
 <!--/email_off-->
 </body>
